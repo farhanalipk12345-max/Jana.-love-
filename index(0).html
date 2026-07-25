@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Jameel+Noori+Nastaleeq&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, rgba(255, 154, 158, 0.75) 0%, rgba(254, 207, 239, 0.75) 99%), url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .urdu-text {
+            font-family: 'Jameel Noori Nastaleeq', serif;
+            font-size: 1.8rem;
+            line-height: 2.2;
+            direction: rtl;
+            color: #ffffff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .section {
+            display: none;
+            padding: 40px 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        .active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: #ff2a5f;
+            text-shadow: 2px 2px 5px rgba(255,255,255,0.8);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        p {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .btn {
+            background: #ff2a5f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 42, 95, 0.4);
+            transition: 0.3s;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+        .btn:hover {
+            background: #e01141;
+            transform: scale(1.05);
+        }
+        .music-bar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .music-btn {
+            background: #ff2a5f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .music-btn:hover {
+            background: #e01141;
+        }
+        .music-text {
+            color: #4a4a4a;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .teddy-container {
+            position: relative;
+            height: 220px;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            padding: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .teddy {
+            font-size: 5rem;
+            position: absolute;
+        }
+        .teddy-left {
+            left: 15%;
+            animation: hugLeft 2s infinite alternate ease-in-out;
+        }
+        .teddy-right {
+            right: 15%;
+            animation: hugRight 2s infinite alternate ease-in-out;
+        }
+        .heart-middle {
+            font-size: 3.5rem;
+            color: #ff2a5f;
+            position: absolute;
+            animation: heartbeat 1s infinite;
+        }
+        @keyframes hugLeft {
+            0% { transform: translateX(0) rotate(0deg); }
+            100% { transform: translateX(25px) rotate(5deg); }
+        }
+        @keyframes hugRight {
+            0% { transform: translateX(0) rotate(0deg); }
+            100% { transform: translateX(-25px) rotate(-5deg); }
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        #countdown-number {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #ff2a5f;
+            background: white;
+            width: 150px;
+            height: 150px;
+            line-height: 150px;
+            border-radius: 50%;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(255,42,95,0.4);
+        }
+        .cake { 
+            position: relative; 
+            width: 150px; 
+            height: 100px; 
+            background: #f4c2c2; 
+            margin: 50px auto 20px auto; 
+            border-radius: 10px 10px 0 0; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15); 
+        }
+        .candle { 
+            position: absolute; 
+            top: -30px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 10px; 
+            height: 30px; 
+            background: #ffeb3b; 
+            border-radius: 5px; 
+        }
+        .flame { 
+            position: absolute; 
+            top: -15px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 12px; 
+            height: 20px; 
+            background: #ff9800; 
+            border-radius: 50% 50% 20% 20%; 
+            animation: flicker 0.5s infinite alternate; 
+        }
+        @keyframes flicker { 
+            0% { transform: translateX(-50%) scale(1); opacity: 1; } 
+            100% { transform: translateX(-50%) scale(1.2); opacity: 0.8; } 
+        }
+        .floating-element { 
+            position: fixed; 
+            top: -10vh; 
+            z-index: 9999; 
+            user-select: none; 
+            cursor: default; 
+            animation: fall linear forwards; 
+            font-size: 2.5rem !important;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+        }
+        @keyframes fall { 
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; } 
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; } 
+        }
+        /* Canvas styling for heart animation */
+        #heart-canvas {
+            display: block;
+            margin: 20px auto;
+            background: transparent;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="jhol.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        
+        <div class="music-bar">
+            <span class="music-text">&#127925; Jhol Song</span>
+            <button class="music-btn" id="play-music-btn" onclick="toggleMusic()">Play Music &#9654;</button>
+        </div>
+
+        <div id="sec-1" class="section active">
+            <h2>Suno Meri Queen... &#10084;&#65039;</h2>
+            <div class="urdu-text">
+                Meri jaan, meri queen! Tainu ki dassaen tu mere layi ki aen. Sach aakhan taan tu meri poori duniya aen. Tu Mari Zindagi ka Hr khubsurst pal ho Mari sardion ki Lambi Raton mein Mari skoon ki Neend Ho!
+            </div>
+            <button class="btn" onclick="nextSection(2)">Aage Chalo Jaan &#10024;</button>
+        </div>
+
+        <div id="sec-2" class="section">
+            <h2>I love You Jana... &#127801;</h2>
+            <div class="urdu-text">
+                Har lamha bas yahi dua hoti hai ke tum hamesha mere paas raho! &#127925;
+            </div>
+            <button class="btn" onclick="nextSection(3)">Humari Yaadein &#128148;</button>
+        </div>
+
+        <div id="sec-3" class="section">
+            <h2>Pyar Bhari Jhappiyan... &#129303;</h2>
+            <p>Chalo pass nahi toh kya hua, yeh cute teddy bears aur dil aapke liye hain!</p>
+            
+            <div class="teddy-container">
+                <div class="teddy teddy-left">&#128059;</div>
+                <div class="heart-middle">&#10084;&#65039;</div>
+                <div class="teddy teddy-right">&#129429;</div>
+            </div>
+            <p style="margin-top: 20px;">Main hamesha tumhare paas hoon, jaise yeh teddy ek dusre ke paas hain.</p>
+            
+            <button class="btn" onclick="nextSection(4)">Surprise ki taraf chalain &#128339;</button>
+        </div>
+
+        <div id="sec-4" class="section">
+            <h2>Get Ready for Magic! &#127881;</h2>
+            <p>Kuch bhot hi pyara khulne wala hai...</p>
+            <div id="countdown-number">10</div>
+        </div>
+
+        <div id="sec-5" class="section">
+            <h2>Happy Birthday My Queen! &#127874;&#127880;</h2>
+            <div class="cake">
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+            <p class="urdu-text" style="text-align: center; margin-top: 15px; color: #333;">
+                Allah tainu hamesha khush rakhe, hasti muskurati rakhe aur humesha mera sath naseeb kare!
+            </p>
+            <button class="btn" onclick="nextSection(6)">Dher Saari Wishes &#128140;</button>
+        </div>
+
+        <div id="sec-6" class="section">
+            <h2>Forever & Always &#128143;</h2>
+            <div class="urdu-text" style="font-size: 1.5rem;">
+                In every beat of my heart, you reside,<br>
+                With you, my world is bright and wide.<br>
+                Through every smile and every tear,<br>
+                Having you close makes life so dear.<br>
+                You are my peace, my joy, my light,<br>
+                Making the darkest days feel right.<br>
+                Forever and always, hand in hand,<br>
+                Walking together through wonderland. <br><br>
+                <span style="color: #ff2a5f; font-weight: bold; text-shadow: 1px 1px 3px rgba(255,255,255,0.8);">I Love You So Much Meri Jaan!</span><br><br>
+                Bahot yaad aundi hai jadon tu kol nahi hundi (Miss You So Much!)... <br><br>
+                Aur aakhri sach yeh hai ke: <br>
+                <strong>Main tumhara hi hoon aur hamesha, forever tumhara hi rahunga!</strong> &#10084;&#65039;<br><br>
+                Khuda Hafiz meri jaan! &#128175;
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="color: #ff2a5f; margin-bottom: 10px;">Special Heart Animation For You</h3>
+                <canvas id="heart-canvas" width="320" height="320"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+
+    <script>
+        let isPlaying = false;
+
+        function toggleMusic() {
+            let music = document.getElementById('bg-music');
+            let btn = document.getElementById('play-music-btn');
+            
+            if (!isPlaying) {
+                music.play().then(() => {
+                    isPlaying = true;
+                    btn.textContent = "Pause Music &#9208;";
+                }).catch(error => {
+                    console.log("Error playing audio:", error);
+                });
+            } else {
+                music.pause();
+                isPlaying = false;
+                btn.textContent = "Play Music &#9654;";
+            }
+        }
+
+        function nextSection(secNum) {
+            window.scrollTo(0,0);
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('sec-' + secNum).classList.add('active');
+
+            if(secNum === 4) {
+                startCountdown();
+            }
+            if(secNum === 6) {
+                // Initialize heart animation when section 6 opens
+                setTimeout(initHeartAnimation, 200);
+            }
+        }
+
+        function startCountdown() {
+            let count = 10;
+            let timerEl = document.getElementById('countdown-number');
+            timerEl.textContent = count;
+            let interval = setInterval(() => {
+                count--;
+                timerEl.textContent = count;
+                if(count <= 0) {
+                    clearInterval(interval);
+                    startCelebration();
+                    nextSection(5);
+                }
+            }, 1000);
+        }
+
+        function startCelebration() {
+            let celebrationIntent = setInterval(() => {
+                let el = document.createElement('div');
+                el.classList.add('floating-element');
+                el.innerHTML = Math.random() > 0.5 ? '&#127880;' : '&#127800;';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(el);
+                
+                setTimeout(() => {
+                    el.remove();
+                }, 6000);
+            }, 300);
+
+            setTimeout(() => clearInterval(celebrationIntent), 6000);
+        }
+
+        // Heart Animation Script based on provided video concept
+        let heartInitialized = false;
+        function initHeartAnimation() {
+            if(heartInitialized) return;
+            heartInitialized = true;
+
+            const canvas = document.getElementById('heart-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            renderer.setSize(300, 300);
+
+            // Generate Heart Path points
+            const x = 0, y = 0;
+            const heartShape = new THREE.Shape();
+            heartShape.moveTo( x + 5, y + 5 );
+            heartShape.bezierCurveTo( x + 5, y + 5, x + 4, y, x, y );
+            heartShape.bezierCurveTo( x - 6, y, x - 6, y + 7, x - 6, y + 7 );
+            heartShape.bezierCurveTo( x - 6, y + 11, x - 3, y + 15.4, x + 5, y + 19 );
+            heartShape.bezierCurveTo( x + 12, y + 15.4, x + 16, y + 11, x + 16, y + 7 );
+            heartShape.bezierCurveTo( x + 16, y + 7, x + 16, y, x + 10, y );
+            heartShape.bezierCurveTo( x + 7, y, x + 5, y + 5, x + 5, y + 5 );
+
+            const points = heartShape.getPoints(120);
+            const geometry = new THREE.BufferGeometry();
+            const positions = [];
+
+            points.forEach(p => {
+                positions.push((p.x - 5) * 8, -(p.y - 10) * 8, 0);
+            });
+
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            
+            // Particle material
+            const particleMaterial = new THREE.PointsMaterial({
+                color: 0xff3366,
+                size: 3.5,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            const particleSystem = new THREE.Points(geometry, particleMaterial);
+            scene.add(particleSystem);
+
+            camera.position.z = 200;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                particleSystem.rotation.y += 0.01;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
